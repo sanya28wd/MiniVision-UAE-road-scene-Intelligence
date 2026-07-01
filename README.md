@@ -4,6 +4,10 @@ Edge-efficient OCR-grounded vision-language intelligence for UAE road scene unde
 
 MiniVision is a lightweight traffic-scene understanding project that combines image captioning, route-sign/OCR grounding, visual question answering, and accident-risk prediction. It is designed around road-scene images where sign text, location context, visible hazards, and traffic conditions all matter for producing useful safety-aware outputs.
 
+## Motivation
+
+Road-scene understanding in the UAE requires more than generic image captioning. Route signs, bilingual text, destination names, highway codes, exits, road context, and visible hazards all affect how a driving scene should be interpreted. MiniVision explores a lightweight OCR-grounded vision-language pipeline for making road-scene descriptions more context-aware and safety-focused.
+
 ## What This Project Does
 
 - Generates compact captions for road-scene images.
@@ -15,6 +19,16 @@ MiniVision is a lightweight traffic-scene understanding project that combines im
 ## Core Ideas
 
 Road-scene understanding is not only a visual task. In UAE traffic scenes, signs, route numbers, place names, exits, road layouts, congestion, stopped vehicles, pedestrians, and weather conditions can all affect interpretation and safety. MiniVision keeps the system practical by using lightweight model components and explicit OCR-aware logic instead of relying only on a large end-to-end model.
+
+## System Pipeline
+
+```text
+Road-scene image
+  -> vision backbone
+  -> OCR extraction and route-sign cleanup
+  -> text and visual fusion
+  -> captioning, VQA, and safety-risk assessment
+```
 
 ## Repository Layout
 
@@ -95,6 +109,13 @@ python -m compileall -q minivision_core apps/edge_demo.py
 ## Project Status
 
 This repository contains the source code and lightweight documentation for the MiniVision UAE road-scene intelligence project. The training data, generated reports, and trained model artifacts are kept outside Git so the repository stays small and reproducible.
+
+## Current Limitations
+
+- This project is a research prototype, not a production driving-safety system.
+- Safety predictions are decision-support outputs and should not be used for real-time autonomous driving.
+- Model quality depends on trained checkpoints, dataset quality, OCR quality, and road-scene image conditions.
+- Large datasets, generated reports, and trained checkpoints are not included in this repository.
 
 ## Suggested Citation
 
