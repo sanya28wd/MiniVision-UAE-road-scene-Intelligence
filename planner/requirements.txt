@@ -1,0 +1,14 @@
+torch
+torchvision
+transformers
+accelerate
+sentencepiece
+gradio
+numpy
+Pillow
+psutil
+jupyter
+matplotlib
+easyocr
+opencv-python-headless
+openai

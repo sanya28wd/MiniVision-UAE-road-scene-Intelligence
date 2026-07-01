@@ -1,0 +1,48 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local environments
+.venv/
+.venv*/
+venv/
+env/
+
+# IDE and OS files
+.DS_Store
+.idea/
+.vscode/
+
+# Large local datasets and model artifacts
+data/
+models/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# Generated reports, caches, and temporary evaluation outputs
+evaluation/*.json
+evaluation/*.jsonl
+evaluation/*.csv
+evaluation/_tmp_*
+evaluation/_smoke_*
+evaluation/ocr_cache_*
+evaluation/week*_ocr_cache*
+report_assets/
+
+# Notebook execution checkpoints
+.ipynb_checkpoints/
+
+# Local runtime output
+logs/
+outputs/
+runs/
+wandb/
