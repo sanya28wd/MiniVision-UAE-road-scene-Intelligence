@@ -1,21 +1,38 @@
-# MiniVision Road Safety
+# MiniVision UAE Road Scene Intelligence
 
-MiniVision is a traffic-scene understanding project for image captioning, route-sign/OCR grounding, and accident-risk prediction. The core package exposes a lightweight Python API and a Gradio demo for trying safety prediction on road-scene images.
+Edge-efficient OCR-grounded vision-language intelligence for UAE road scene understanding and safety risk assessment.
+
+MiniVision is a lightweight traffic-scene understanding project that combines image captioning, route-sign/OCR grounding, visual question answering, and accident-risk prediction. It is designed around road-scene images where sign text, location context, visible hazards, and traffic conditions all matter for producing useful safety-aware outputs.
+
+## What This Project Does
+
+- Generates compact captions for road-scene images.
+- Uses OCR text to ground captions in visible route signs, destinations, exits, and warning text.
+- Estimates accident and safety risk from visual context, OCR context, and rule-based hazard cues.
+- Provides a local Gradio demo for image upload, captioning, VQA, OCR grounding, and safety assessment.
+- Includes training, evaluation, and dataset-preparation scripts used during the project experiments.
+
+## Core Ideas
+
+Road-scene understanding is not only a visual task. In UAE traffic scenes, signs, route numbers, place names, exits, road layouts, congestion, stopped vehicles, pedestrians, and weather conditions can all affect interpretation and safety. MiniVision keeps the system practical by using lightweight model components and explicit OCR-aware logic instead of relying only on a large end-to-end model.
 
 ## Repository Layout
 
-- `minivision_core/` - model wrappers, fusion modules, captioning helpers, and safety prediction logic.
-- `apps/edge_demo.py` - local Gradio demo for captioning, VQA, OCR grounding, and safety assessment.
-- `training/` - dataset preparation and training scripts used during experiments.
-- `scripts/` - evaluation, caption-generation, and reporting utilities.
-- `evaluation/` - lightweight evaluation code and summaries. Generated JSON/CSV caches are ignored.
-- `notebooks/` - exploratory notebooks from the project timeline.
+```text
+minivision_core/   Core Python package: model wrappers, fusion, captioning, OCR helpers, and safety prediction.
+apps/              Local demo applications.
+training/          Dataset preparation and training scripts.
+scripts/           Caption generation, evaluation, reporting, and utility scripts.
+evaluation/        Evaluation code and lightweight markdown summaries.
+notebooks/         Exploratory notebooks from the project timeline.
+planner/           Early planning notes and dependency list.
+```
 
-Large datasets, trained checkpoints, local virtual environments, generated assets, and caches are intentionally excluded from git. Keep those files locally or publish them separately through a release, cloud storage, or a dataset/model registry.
+Large datasets, trained checkpoints, local virtual environments, generated report assets, and evaluation caches are intentionally excluded from Git. Keep those files locally, or publish them separately through a GitHub release, cloud storage, Hugging Face, Kaggle, or another dataset/model registry.
 
 ## Setup
 
-Use a project-local virtual environment:
+Create a project-local virtual environment and install the package:
 
 ```bash
 python -m venv .venv
@@ -23,19 +40,64 @@ source .venv/bin/activate
 python -m pip install -e .
 ```
 
+If your machine uses a specific Python command, replace `python` with that interpreter, for example `python3.11`.
+
 ## Run The Demo
 
 ```bash
 python apps/edge_demo.py
 ```
 
-By default the code looks for optional checkpoints under `models/checkpoints/`. If those files are absent, the API still loads the baseline components and reports checkpoint status in the demo.
+The demo opens a local Gradio interface for:
 
-## GitHub Publishing Notes
+- safety-risk prediction
+- OCR-grounded captioning
+- VQA over uploaded road-scene images
+- model/checkpoint status inspection
 
-This folder was prepared so the repository can track source code and small documentation while ignoring bulky or generated files. Before the first commit, check the exact files that would be included:
+## Checkpoints And Data
+
+The code looks for optional trained checkpoints under:
+
+```text
+models/checkpoints/
+```
+
+Those files are not included in this repository because model checkpoints and datasets can become large quickly. If checkpoints are missing, the API still loads the baseline components and reports checkpoint status in the demo.
+
+Expected local-only paths include:
+
+```text
+data/
+models/
+report_assets/
+.venv/
+evaluation/*.json
+evaluation/*.jsonl
+evaluation/*.csv
+```
+
+## Useful Commands
+
+Check which files are tracked or ignored:
 
 ```bash
 git status --short
 git status --short --ignored
+```
+
+Run a quick syntax check:
+
+```bash
+python -m compileall -q minivision_core apps/edge_demo.py
+```
+
+## Project Status
+
+This repository contains the source code and lightweight documentation for the MiniVision UAE road-scene intelligence project. The training data, generated reports, and trained model artifacts are kept outside Git so the repository stays small and reproducible.
+
+## Suggested Citation
+
+```text
+MiniVision UAE Road Scene Intelligence: Edge-Efficient OCR-Grounded Vision-Language Intelligence for UAE Road Scene Understanding and Safety Risk Assessment.
 ```
